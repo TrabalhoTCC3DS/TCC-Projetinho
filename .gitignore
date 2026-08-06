@@ -35,8 +35,7 @@ yarn-error.log*
 
 # typescript
 next-env.d.ts
-/dist/
-/.wrangler/
-/.sites-runtime/
-/outputs/
-/work/
+
+# local sqlite fallback db
+local.db
+local.db-*

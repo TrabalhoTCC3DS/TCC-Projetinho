@@ -1,13 +1,18 @@
-import { drizzle } from "drizzle-orm/d1";
+import { drizzle } from "drizzle-orm/libsql";
+import { createClient } from "@libsql/client";
 import * as schema from "./schema";
 
-export async function getDb() {
-  const { env } = await import("cloudflare:workers");
-  if (!env.DB) {
-    throw new Error(
-      "Cloudflare D1 binding `DB` is unavailable. Set the `d1` field in .openai/hosting.json to `DB` or let your control plane inject the real binding values before using the database."
-    );
-  }
+// Local dev: if no TURSO_DATABASE_URL is set, falls back to a local SQLite
+// file (local.db) so `npm run dev` works with zero setup.
+// Production (Vercel): set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in the
+// project's Environment Variables (see .env.example).
+const client = createClient({
+  url: process.env.TURSO_DATABASE_URL ?? "file:local.db",
+  authToken: process.env.TURSO_AUTH_TOKEN,
+});
 
-  return drizzle(env.DB, { schema });
+const db = drizzle(client, { schema });
+
+export async function getDb() {
+  return db;
 }

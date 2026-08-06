@@ -54,8 +54,6 @@ export default function LoginPage() {
           </div>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button button-primary" type="submit">Entrar</button>
-          <div className="divider">ou</div>
-          <Link className="button button-secondary" href="/signin-with-chatgpt?return_to=%2Fpainel">Entrar com ChatGPT</Link>
           <div className="divider">primeiro acesso</div>
           <Link className="button button-secondary" href="/cadastro">Criar uma conta</Link>
           <div className="auth-info"><span>✓</span><span><strong>Ambiente demonstrativo do TCC</strong>Use qualquer e-mail e uma senha com 6 caracteres para conhecer o fluxo.</span></div>
